@@ -64,7 +64,12 @@ try:
 except ImportError:
     BUILD_DATE = 0          # a source run is never "newer than" a licence
 
-TRIAL_HOURS = 72
+# 30 days, the same trial every letissier.ie app has (the owner's call,
+# 2026-12-09: "30 day trials for all just to keep it simple"). It was 72
+# hours. The clock still starts at first run, so a machine whose 72 hours
+# ran out under an older build gets the rest of its 30 days back.
+TRIAL_DAYS = 30
+TRIAL_HOURS = TRIAL_DAYS * 24
 PRODUCT = "yewee"
 _KEY_PREFIX = "YW1."
 

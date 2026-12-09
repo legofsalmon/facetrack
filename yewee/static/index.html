@@ -5808,7 +5808,9 @@ button.ds-chip:active {
       tag.textContent = l.edition || "";
     } else if (l.state === "trial") {
       const h = l.trial_hours_left;
-      st.textContent = "Trial — " + (h >= 1 ? h.toFixed(0) + " hours" : "under an hour") + " left";
+      // days while there are days, hours for the last two of them
+      st.textContent = "Trial — " + (h >= 48 ? Math.floor(h / 24) + " days"
+                     : h >= 1 ? h.toFixed(0) + " hours" : "under an hour") + " left";
       st.style.color = h < 12 ? "var(--ds-warn-ink)" : "";
       tag.textContent = "trial";
     } else {

@@ -28,7 +28,7 @@ don't survive packaging.
 
 | | internal | `--distribution` |
 |---|---|---|
-| Licensing | off, unrestricted | on, 72-hour trial |
+| Licensing | off, unrestricted | on, 30-day trial |
 | RVM model | included | **excluded** (GPL-3.0) |
 | Silhouette models | Fast, Quality, Best | Fast, Quality |
 
@@ -54,7 +54,7 @@ matters more than the rest of the repository put together.
 ## Verified so far
 
 A distribution build on macOS runs standalone with no Python present:
-licensing active at 72 hours, only the two shippable silhouette models
+licensing active at 30 days, only the two shippable silhouette models
 offered, pipeline live at ~29 fps, Syphon available.
 
 ## Signing and notarisation
