@@ -121,7 +121,7 @@ def create_app(pipeline: Pipeline, params: LiveParams, on_params_change=None,
     from .capture import _camera_names, camera_authorization, probe_cameras
 
     app = FastAPI(title="yewee")
-    index_html = (STATIC_DIR / "index.html").read_text()
+    index_html = (STATIC_DIR / "index.html").read_text(encoding="utf-8")
 
     def _licence_for_feedback() -> str:
         """The shop key a feedback form may offer to include: only a bought
