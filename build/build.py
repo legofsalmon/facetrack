@@ -6,7 +6,7 @@
     python build/build.py --print-version       # the version it would stamp
 
 A distribution build bakes in your licence public key, switches on the
-72-hour trial, and leaves out anything that may not be redistributed
+30-day trial, and leaves out anything that may not be redistributed
 (currently the GPL-3.0 RVM model) — see docs/DISTRIBUTION.md.
 
 Signing and notarisation are *not* done here; see build/README.md.
@@ -145,7 +145,7 @@ def main(argv=None) -> int:
     kind = "DISTRIBUTION" if args.distribution else "internal"
     print(f"\n  building yewee {args.version} — {kind}")
     if args.distribution:
-        print("  licensing: on (72-hour trial)   RVM: excluded (GPL-3.0)")
+        print("  licensing: on (30-day trial)   RVM: excluded (GPL-3.0)")
     else:
         print("  licensing: off (unrestricted)   RVM: included")
 

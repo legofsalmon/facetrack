@@ -688,6 +688,35 @@ class _ShopSandbox:
         self.dir.cleanup()
 
 
+@run("licensing: the trial runs 30 days from first launch, then holds")
+def _():
+    import json
+    import time as _t
+    box = _ShopSandbox("00" * 32)
+    lic = box.lic
+    try:
+        assert lic.TRIAL_HOURS == 30 * 24, lic.TRIAL_HOURS
+
+        def first_run(days_ago):
+            anchor = {"machine": lic.machine_id(),
+                      "first": _t.time() - days_ago * 86400, "last": _t.time()}
+            (Path(box.dir.name) / "trial.json").write_text(json.dumps(anchor))
+            (Path(box.dir.name) / "anchor").write_text(json.dumps(anchor))
+            return lic.status()
+
+        st = lic.status()                       # a machine that never ran it
+        assert st["state"] == "trial" and 719 <= st["trial_hours_left"] <= 720, st
+        st = first_run(4)                       # past the old 72 hours
+        assert st["state"] == "trial" and 620 <= st["trial_hours_left"] <= 625, st
+        assert not lic.is_blocked(st)
+        st = first_run(29.5)
+        assert st["state"] == "trial" and 11 <= st["trial_hours_left"] <= 13, st
+        st = first_run(30.1)
+        assert st["state"] == "expired" and lic.is_blocked(st), st
+    finally:
+        box.restore()
+
+
 def _shop_token(secret, **over):
     """Mint a token the way the service does: sign the ASCII of the
     base64url payload segment."""

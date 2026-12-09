@@ -144,7 +144,7 @@ normal purchase gets a perpetual key that works on any machine.
 |---|---|---|
 | `unrestricted` | no public key compiled in (repo / internal builds) | no gating at all |
 | `licensed` | a valid, unexpired, machine-matching key is stored | normal |
-| `trial` | no key yet, within 72 hours of first run | normal, panel counts down |
+| `trial` | no key yet, within 30 days of first run | normal, panel counts down |
 | `expired` | no key, trial used up | feeds stay up but carry a TRIAL ENDED slate; panel stays usable so a key can be entered |
 
 The panel gains a **Licence** card (hidden entirely in unrestricted
@@ -208,7 +208,7 @@ What each state costs the operator:
 | `active` | licensed |
 | `update_required` | licensed, with a note (Yewee is sold per major version, so the window is open-ended in practice) |
 | `check_in_required` | licensed, with a note. A show machine may sit offline for weeks; the lease never stops it |
-| `expired` (a shop trial) | falls back to the app's own 72-hour trial clock |
+| `expired` (a shop trial) | falls back to the app's own 30-day trial clock |
 | `wrong_machine`, `invalid` | unlocks nothing; the panel says why |
 
 The one thing that ends a shop licence is the service saying so at a

@@ -18,7 +18,7 @@ people and stores nothing.
 
 **Just want to run it?** Ready-made installers (macOS `.dmg`, Windows
 setup) are at [yeweetracker.letissier.ie](https://yeweetracker.letissier.ie)
-— full app, free for 72 hours. The rest of this section is for running
+— full app, free for 30 days. The rest of this section is for running
 from source.
 
 ### Get it onto the machine
@@ -400,8 +400,8 @@ keys. The models and bundled components keep their own licences (below).
 The repo build is **unrestricted** — no keys, no trial, nothing to
 activate. Licensing only switches on when a build is packaged with a
 vendor public key; see `docs/DISTRIBUTION.md` for issuing keys and
-building a licensed app. In such a build, an unlicensed copy runs for 72
-hours and then holds its feeds on a TRIAL ENDED slate until a key is
+building a licensed app. In such a build, an unlicensed copy runs for 30
+days and then holds its feeds on a TRIAL ENDED slate until a key is
 entered in the panel's Licence card.
 
 Two kinds of key work there. An **`LT-YEWE-…` key** from the
